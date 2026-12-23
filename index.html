@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0e1220">
-<meta name="description" content="Offline arcade: board, card and brain-teaser games. No ads, no internet needed.">
-<title>Pocket Arcade</title>
+<meta name="theme-color" content="#090713">
+<meta name="description" content="Night City Edition: a neon-styled offline arcade with 14 games. No ads, no account, no internet required.">
+<title>Pocket Arcade // Night City</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -16,15 +16,35 @@
 <body>
 <header id="topbar">
   <button id="backBtn" class="icon-btn" hidden aria-label="Back to menu">&#8592;</button>
-  <h1 id="title">Pocket Arcade</h1>
+  <h1 id="title"><span class="brand-mark">PA</span> POCKET ARCADE <span class="edition">// NIGHT CITY</span></h1>
   <button id="fsBtn" class="icon-btn" aria-label="Fullscreen">&#9974;</button>
 </header>
 
 <main id="app">
   <section id="menu">
-    <p class="tagline">Everything runs on your device. No ads, no accounts, no internet.</p>
+    <section class="hero">
+      <div class="hero-kicker"><span class="status-dot"></span> LOCAL SYSTEM // READY</div>
+      <h2>YOUR ARCADE.<br><span>YOUR RULES.</span></h2>
+      <p>14 games. Zero ads. No connection required after installation.</p>
+      <div class="hero-stats"><span><b>14</b> GAMES</span><span><b>100%</b> OFFLINE</span><span><b>0</b> TRACKERS</span></div>
+    </section>
+    <section class="library-tools" aria-label="Game library controls">
+      <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search games..." autocomplete="off" aria-label="Search games"></label>
+      <select id="categoryFilter" aria-label="Filter by category">
+        <option value="all">All categories</option>
+        <option value="arcade">Arcade</option>
+        <option value="board">Board</option>
+        <option value="brain">Brain teaser</option>
+        <option value="cards">Cards</option>
+        <option value="deduction">Deduction</option>
+        <option value="strategy">Strategy</option>
+      </select>
+      <button id="favoritesOnly" class="filter-btn" type="button" aria-pressed="false">☆ Favorites</button>
+    </section>
+    <div class="library-heading"><div><span class="section-kicker">GAME DATABASE</span><h2>SELECT A GAME</h2></div><span id="resultCount" class="result-count">14 TITLES</span></div>
     <div id="grid" class="grid"></div>
-    <p class="foot">Tip: use your browser's <b>Install app / Add to Home Screen</b> option to play like a native app.</p>
+    <p id="emptyState" class="empty-state" hidden>No games match that search. Try another title or category.</p>
+    <p class="foot"><span class="status-dot"></span> YOUR PROGRESS STAYS ON THIS DEVICE · OFFLINE READY</p>
   </section>
   <section id="stage" hidden></section>
 </main>
@@ -36,6 +56,7 @@
 <script src="games/life-path.js"></script>
 <script src="games/brain.js"></script>
 <script src="games/arcade.js"></script>
+<script src="games/tic-tac-toe.js"></script>
 <script>GF.boot();</script>
 </body>
 </html>

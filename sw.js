@@ -1,5 +1,5 @@
 /* Service worker: cache-first so the whole arcade works with zero connectivity. */
-var CACHE = 'pocket-arcade-v1';
+var CACHE = 'pocket-arcade-night-city-v2';
 var ASSETS = [
   './',
   'index.html',
@@ -12,6 +12,7 @@ var ASSETS = [
   'games/life-path.js',
   'games/brain.js',
   'games/arcade.js',
+  'games/tic-tac-toe.js',
   'icons/icon-192.png',
   'icons/icon-512.png'
 ];
