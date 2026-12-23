@@ -223,3 +223,36 @@ select,input[type=text],input[type=number]{background:#151127;border-color:#392b
 }
 @media(max-width:360px){.grid{grid-template-columns:1fr}.hero h2{font-size:34px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+
+/* NIGHTLIFE TYCOON game skin */
+.nt-game{color:#f5efff;max-width:850px;margin:0 auto;padding:8px 0 22px}
+.nt-head{padding:22px;border:1px solid #55316e;border-radius:18px;background:radial-gradient(ellipse at 80% 0%,#52205d 0,transparent 48%),linear-gradient(135deg,#171024,#090713);margin-bottom:14px}
+.nt-kicker{font-size:10px;letter-spacing:2px;color:#ff75d2;font-weight:800}
+.nt-title{font-size:clamp(25px,6vw,40px);letter-spacing:2px;margin:8px 0;color:#fff;text-shadow:0 0 18px #d72cbb}
+.nt-sub,.nt-muted{color:#b8a8ca;font-size:13px;line-height:1.5}
+.nt-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.nt-stat{background:#171124;border:1px solid #3d2851;border-radius:12px;padding:10px}
+.nt-stat small{display:block;font-size:9px;letter-spacing:1px;color:#a994bd}
+.nt-stat b{font-size:19px;color:#67edff}
+.nt-layout{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nt-card,.nt-bottom{background:#120d1c;border:1px solid #422954;border-radius:16px;padding:14px;min-width:0}
+.nt-h3{font-size:14px;letter-spacing:1px;margin:0 0 12px;color:#ff82d7}
+.nt-avatar{height:150px;border-radius:12px;background:radial-gradient(circle at 50% 42%,#3e1e53,#120d1c 65%);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.nt-avatar-halo{position:absolute;width:110px;height:110px;border:1px solid var(--avatar-tone);border-radius:50%;box-shadow:0 0 35px var(--avatar-tone)}
+.nt-avatar-head{position:absolute;top:29px;width:38px;height:43px;border-radius:48% 48% 44% 44%;background:linear-gradient(90deg,#a66f75,#f0b3a2);color:transparent;box-shadow:0 -8px 0 4px #25152d}
+.nt-avatar-body{position:absolute;top:75px;width:80px;height:68px;border-radius:38px 38px 12px 12px;background:linear-gradient(90deg,var(--avatar-tone),#3b1c56);clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)}
+.nt-avatar-caption{position:absolute;bottom:7px;font-size:10px;letter-spacing:1px;color:#fff;text-shadow:0 1px 4px #000}
+.nt-input,.nt-select{width:100%;margin:5px 0 8px;padding:10px;border:1px solid #513468;border-radius:9px;background:#1c1428;color:#fff}
+.nt-field{display:block;color:#bba9ca;font-size:11px;margin:4px 0}
+.nt-field span{display:block}
+.nt-btn{display:block;width:100%;padding:11px;margin:8px 0;border:1px solid #644078;border-radius:10px;background:#251531;color:#f7eaff;font-weight:800;letter-spacing:.4px;cursor:pointer}
+.nt-btn.primary{background:linear-gradient(90deg,#b52b9d,#6736a7);border-color:#e45bc9;color:white}
+.nt-btn.secondary{border-color:#286879;color:#75edff}
+.nt-btn.danger{width:auto;font-size:10px;padding:7px 10px;color:#ff9eae}
+.nt-club{height:130px;border-radius:12px;background:linear-gradient(180deg,#261038,#0b0b18);border:1px solid #59316c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;margin-bottom:10px;box-shadow:inset 0 0 28px #9d25a522}
+.nt-club-lights{font-size:22px;color:#ff69d4;text-shadow:0 0 15px #fa35cc}
+.nt-club strong{font-size:17px;letter-spacing:1px}
+.nt-club span{color:#70eaff;letter-spacing:3px}
+.nt-bottom{margin-top:12px}
+.nt-notice{color:#c8b7d7;font-size:13px;min-height:20px}
+@media(max-width:600px){.nt-layout{grid-template-columns:1fr}.nt-stats{grid-template-columns:repeat(2,1fr)}.nt-head{padding:16px}}

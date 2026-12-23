@@ -109,14 +109,19 @@
       function render() {
         GF.clear(boardNode);
         board.forEach(function (v, i) {
+          var isDisabled = !!v || over || (mode === 'cpu' && turn === 'O');
           var cell = GF.el('button', {
             class: 'ttt-cell' + (v ? ' mark-' + v.toLowerCase() : ''),
             type: 'button',
             text: v || '·',
             'aria-label': 'Square ' + (i + 1) + (v ? ', ' + v : ', empty'),
-            disabled: !!v || over || (mode === 'cpu' && turn === 'O'),
+            disabled: isDisabled,
             onclick: function () { play(i); }
           });
+          // GF.el writes attributes generically; HTML boolean attributes are
+          // enabled by presence, even when their text is "false". Set the
+          // actual DOM property so empty squares remain clickable.
+          cell.disabled = isDisabled;
           boardNode.appendChild(cell);
         });
         scoreNode.innerHTML = '<span><b>X</b> ' + scores.X + '</span><span><b>DRAWS</b> ' + scores.D + '</span><span><b>O</b> ' + scores.O + '</span>';

@@ -56,3 +56,7 @@ Then open `http://localhost:8000`.
 ## Adding a game
 
 Add a self-contained JavaScript file under `games/`, register it with `GF.register`, include its script in `index.html`, and add its path to the `ASSETS` array in `sw.js`. Increment the cache name in `sw.js` whenever cached files change.
+
+
+## New game: Nightlife Tycoon
+A local, offline character-customization and nightclub-management mini-game. Progress is saved in this browser/device using local storage.
