@@ -57,6 +57,5 @@ Then open `http://localhost:8000`.
 
 Add a self-contained JavaScript file under `games/`, register it with `GF.register`, include its script in `index.html`, and add its path to the `ASSETS` array in `sw.js`. Increment the cache name in `sw.js` whenever cached files change.
 
-
-## New game: Nightlife Tycoon
-A local, offline character-customization and nightclub-management mini-game. Progress is saved in this browser/device using local storage.
+## New game: After Dark
+Five compact offline party modes: Truth or Dare, Would You Rather, Rizz or Regret, Smash or Pass, and Red Flag Roulette. One global difficulty setting (Easy / Normal / Hard / Extreme), unlimited rounds, Skip, and Random Game. Text-only prompts; no external libraries or network calls.

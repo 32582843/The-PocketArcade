@@ -256,3 +256,21 @@ select,input[type=text],input[type=number]{background:#151127;border-color:#392b
 .nt-bottom{margin-top:12px}
 .nt-notice{color:#c8b7d7;font-size:13px;min-height:20px}
 @media(max-width:600px){.nt-layout{grid-template-columns:1fr}.nt-stats{grid-template-columns:repeat(2,1fr)}.nt-head{padding:16px}}
+
+
+/* After Dark */
+.after-dark .ad-settings{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.after-dark .ad-label{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.09em}
+.after-dark .ad-select{width:100%;min-width:0;padding:10px;border:1px solid #70469a;border-radius:9px;background:var(--card);color:var(--fg)}
+.after-dark .ad-card{margin:12px 0;padding:17px;border:1px solid #70469a;border-radius:13px;background:linear-gradient(145deg,#21172f,#11182a)}
+.after-dark .ad-eyebrow{color:#d18cff;font-size:11px;font-weight:900;letter-spacing:.1em;margin-bottom:12px}
+.after-dark .ad-prompt{min-height:72px;font-size:17px;line-height:1.5;font-weight:750}
+.after-dark .ad-choices{display:grid;gap:8px;margin-top:14px}
+.after-dark .ad-choice{width:100%;text-align:left;white-space:normal;line-height:1.35}
+.after-dark .ad-choice.chosen{border-color:#d18cff;box-shadow:0 0 0 1px #d18cff}
+.after-dark .ad-choice:disabled{opacity:.55}
+.after-dark .ad-feedback{min-height:22px;margin-top:12px;color:#d18cff;font-weight:700;font-size:13px}
+.after-dark .ad-actions{display:flex;gap:8px;margin:10px 0}
+.after-dark .ad-actions .btn{flex:1}
+.after-dark .ad-counter{text-align:center}
+@media(max-width:420px){.after-dark .ad-settings{grid-template-columns:1fr}}
