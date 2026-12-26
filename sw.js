@@ -1,5 +1,5 @@
 /* Service worker: cache-first so the whole arcade works with zero connectivity. */
-var CACHE = 'pocket-arcade-night-city-v5';
+var CACHE = 'pocket-arcade-night-city-v6';
 var ASSETS = [
   './',
   'index.html',

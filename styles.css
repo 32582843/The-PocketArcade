@@ -274,3 +274,8 @@ select,input[type=text],input[type=number]{background:#151127;border-color:#392b
 .after-dark .ad-actions .btn{flex:1}
 .after-dark .ad-counter{text-align:center}
 @media(max-width:420px){.after-dark .ad-settings{grid-template-columns:1fr}}
+
+/* After Dark scoreboard */
+.after-dark .ad-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0;}
+.after-dark .ad-stat{padding:10px 6px;text-align:center;border:1px solid rgba(0,235,255,.32);border-radius:10px;background:rgba(8,15,35,.78);color:#70f6ff;font-size:clamp(10px,2.5vw,13px);font-weight:800;letter-spacing:.04em;}
+@media(max-width:420px){.after-dark .ad-stats{grid-template-columns:repeat(2,minmax(0,1fr));}}

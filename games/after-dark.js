@@ -101,7 +101,7 @@ function clear(n){while(n.firstChild)n.removeChild(n.firstChild);}
 GF.register({
 id:'afterdark',name:'After Dark',emoji:'🌙',tag:'Arcade · Adult party',blurb:'Five quick-fire adult party games. Four difficulty levels. Unlimited rounds.',
 start:function(root){
-var level=0,mode='truth',round=0,last='';
+var level=0,mode='truth',round=0,last='',skips=0,streak=0,score=0,resolved=false;
 var panel=el('div','panel after-dark');
 panel.appendChild(el('p','muted','Adult humor, shameless flirting, bad decisions, and dating chaos. All character profiles are fictional adults. Skip any prompt.'));
 var settings=el('div','ad-settings');
@@ -121,19 +121,26 @@ var choices=el('div','ad-choices');
 var feedback=el('div','ad-feedback');
 card.appendChild(eyebrow);card.appendChild(prompt);card.appendChild(choices);card.appendChild(feedback);panel.appendChild(card);
 var actions=el('div','ad-actions');
-var skip=button('SKIP','alt',deal),next=button('NEXT PROMPT','',deal),random=button('RANDOM GAME','alt',function(){modeSel.value=pick(modes).id;deal();});
+var skip=button('SKIP','alt',skipPrompt),next=button('NEXT PROMPT','',nextPrompt),random=button('RANDOM GAME','alt',function(){modeSel.value=pick(modes).id;deal();});
 actions.appendChild(skip);actions.appendChild(next);panel.appendChild(actions);
 panel.appendChild(random);
-var counter=el('p','muted ad-counter','Round 0 · Unlimited');panel.appendChild(counter);
+var stats=el('div','ad-stats');
+var roundStat=el('div','ad-stat');var skipStat=el('div','ad-stat');var streakStat=el('div','ad-stat');var scoreStat=el('div','ad-stat');
+[roundStat,skipStat,streakStat,scoreStat].forEach(function(n){stats.appendChild(n);});panel.appendChild(stats);
+var counter=el('p','muted ad-counter','Unlimited prompts');panel.appendChild(counter);
+function updateStats(){roundStat.textContent='ROUND '+round;skipStat.textContent='SKIPS '+skips;streakStat.textContent='NO-SKIP STREAK '+streak;scoreStat.textContent='SCORE '+score;}
+function completePrompt(){if(resolved)return;resolved=true;streak++;score++;if(streak%5===0){score+=2;feedback.textContent='🔥 '+streak+'-prompt streak! +2 bonus points.';}updateStats();}
+function skipPrompt(){skips++;streak=0;updateStats();deal();}
+function nextPrompt(){completePrompt();deal();}
 root.appendChild(panel);
 function choose(list){var p=pick(list),key=JSON.stringify(p);if(list.length>1&&key===last)p=pick(list);last=JSON.stringify(p);return p;}
-function option(text,fn){var b=button(text,'alt ad-choice',function(){Array.prototype.forEach.call(choices.children,function(x){x.disabled=true;});b.classList.add('chosen');fn();});choices.appendChild(b);}
+function option(text,fn){var b=button(text,'alt ad-choice',function(){Array.prototype.forEach.call(choices.children,function(x){x.disabled=true;});b.classList.add('chosen');fn();completePrompt();});choices.appendChild(b);}
 function deal(){
-mode=modeSel.value;level=Number(levelSel.value);round++;
+mode=modeSel.value;level=Number(levelSel.value);round++;resolved=false;
 clear(choices);feedback.textContent='';
 var m=modes.filter(function(x){return x.id===mode;})[0];
 eyebrow.textContent=m.icon+'  '+m.name.toUpperCase()+'  /  '+levels[level].toUpperCase();
-counter.textContent='Round '+round+' · Unlimited prompts';
+counter.textContent='Complete prompts to earn points. Every 5 no-skip prompts earns +2 bonus points.';updateStats();
 if(mode==='truth'){
 var isTruth=Math.random()<.5,group=bank.truth[level][isTruth?'truth':'dare'];
 prompt.textContent=(isTruth?'TRUTH: ':'DARE: ')+choose(group);
